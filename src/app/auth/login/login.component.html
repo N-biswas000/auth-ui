@@ -1,0 +1,47 @@
+<nb-layout>
+
+  <nb-layout-column class="login-container">
+
+    <nb-card class="login-card animate-in">
+
+      <nb-card-header class="login-header">
+        <h2>Welcome Back</h2>
+        <p>Sign in securely with OTP</p>
+      </nb-card-header>
+
+      <nb-card-body>
+
+        <nb-form-field>
+          <nb-icon nbPrefix icon="email-outline"></nb-icon>
+          <input
+            nbInput
+            fullWidth
+            placeholder="Enter your email"
+            [(ngModel)]="email"
+            type="email"
+          />
+        </nb-form-field>
+
+        <button
+          nbButton
+          status="primary"
+          fullWidth
+          size="large"
+          [disabled]="!email || loading"
+          (click)="sendOtp()"
+        >
+          <nb-spinner *ngIf="loading" size="tiny"></nb-spinner>
+          <span *ngIf="!loading">Send OTP</span>
+        </button>
+
+      </nb-card-body>
+
+      <nb-card-footer class="login-footer">
+        <small>Secure • Passwordless • Fast</small>
+      </nb-card-footer>
+
+    </nb-card>
+
+  </nb-layout-column>
+
+</nb-layout>

@@ -1,0 +1,57 @@
+<nb-layout>
+
+  <nb-layout-column class="auth-container">
+
+    <nb-card class="auth-card">
+
+      <nb-card-header class="text-center">
+        🔐 Verify OTP
+      </nb-card-header>
+
+      <nb-card-body>
+
+        <!-- INFO TEXT -->
+        <p class="text-muted text-center">
+          Enter the 6-digit OTP sent to your email
+        </p>
+
+        <!-- OTP INPUT -->
+        <input
+          nbInput
+          fullWidth
+          type="text"
+          maxlength="6"
+          placeholder="Enter OTP"
+          [(ngModel)]="otp"
+        />
+
+        <!-- VERIFY BUTTON -->
+        <button
+          nbButton
+          status="success"
+          fullWidth
+          style="margin-top: 1rem"
+          (click)="verify()"
+          [disabled]="otp.length !== 6"
+        >
+          Verify OTP
+        </button>
+
+        <!-- RESEND OTP (OPTIONAL PLACEHOLDER) -->
+        <div class="text-center" style="margin-top: 1rem">
+          <a href="#" (click)="$event.preventDefault()">
+            Resend OTP
+          </a>
+        </div>
+
+      </nb-card-body>
+
+      <nb-card-footer class="text-center text-muted">
+        OTP valid for 5 minutes
+      </nb-card-footer>
+
+    </nb-card>
+
+  </nb-layout-column>
+
+</nb-layout>

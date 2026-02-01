@@ -1,0 +1,83 @@
+<nb-layout>
+
+  <!-- HEADER -->
+  <nb-layout-header fixed>
+    <nb-user
+      [name]="username"
+      [title]="role"
+      size="medium">
+    </nb-user>
+
+    <button
+      nbButton
+      status="danger"
+      size="small"
+      style="margin-left: auto"
+      (click)="logout()">
+      Logout
+    </button>
+  </nb-layout-header>
+
+  <!-- CONTENT -->
+  <nb-layout-column>
+
+    <!-- USER DASHBOARD -->
+    <nb-card *ngIf="role === 'USER'">
+      <nb-card-header>
+        👋 Welcome User
+      </nb-card-header>
+
+      <nb-card-body>
+        <p>You are logged in as <strong>USER</strong>.</p>
+
+        <ul>
+          <li>✔ Secure OTP login</li>
+          <li>✔ JWT authentication</li>
+          <li>✔ Auto session handling</li>
+        </ul>
+
+        <button nbButton status="primary">
+          Go to Donations
+        </button>
+      </nb-card-body>
+    </nb-card>
+
+    <!-- ADMIN DASHBOARD -->
+    <nb-card *ngIf="role === 'ADMIN'" status="warning">
+      <nb-card-header>
+        🛠 Admin Dashboard
+      </nb-card-header>
+
+      <nb-card-body>
+        <p>You are logged in as <strong>ADMIN</strong>.</p>
+
+        <ul>
+          <li>✔ User management</li>
+          <li>✔ Donation reports</li>
+          <li>✔ Audit logs</li>
+        </ul>
+
+        <button nbButton status="info">
+          View Reports
+        </button>
+      </nb-card-body>
+    </nb-card>
+
+    <!-- SESSION INFO -->
+    <nb-card status="info">
+      <nb-card-header>
+        🔐 Session Info
+      </nb-card-header>
+
+      <nb-card-body>
+        <p>Your session is active.</p>
+        <p>
+          You will be notified before session expiry.
+        </p>
+      </nb-card-body>
+    </nb-card>
+
+  </nb-layout-column>
+
+</nb-layout>
+

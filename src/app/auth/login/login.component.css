@@ -1,0 +1,58 @@
+/* FULL PAGE CENTERING */
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1a1f36, #2e3a59);
+}
+
+/* CARD */
+.login-card {
+  width: 380px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  background: #ffffff;
+}
+
+/* HEADER */
+.login-header {
+  text-align: center;
+}
+
+.login-header h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.login-header p {
+  margin-top: 4px;
+  color: #8f9bb3;
+}
+
+/* FOOTER */
+.login-footer {
+  text-align: center;
+  color: #8f9bb3;
+}
+
+/* ANIMATION */
+.animate-in {
+  animation: slideFade 0.8s ease-out;
+}
+
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* BUTTON SPACING */
+button {
+  margin-top: 1.2rem;
+}
